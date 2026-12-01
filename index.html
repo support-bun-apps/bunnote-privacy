@@ -94,7 +94,7 @@
             <li><strong>メモデータ</strong>：アプリ内で入力された口座情報・パスワード・証明書情報・予定等は、暗号化された状態で端末内（SQLCipher暗号化Roomデータベース）にのみ保存されます。</li>
             <li><strong>設定データ</strong>：テーマカラー・表示設定・リマインダー設定等は端末内（DataStore）に保存されます。</li>
             <li><strong>通知の予定</strong>：端末の再起動後にマスターパスワードなしで通知を登録し直すため、通知を設定したメモの<strong>タイトルと通知日時</strong>は、暗号化されていない状態で端末内の本アプリ専用領域に保存されます。他のアプリから参照されることはなく、外部に送信されることもありません。通知を解除するかメモを削除すると、この情報も削除されます。なお、通知そのものにはメモのタイトルが表示されます。</li>
-            <li><strong>ウィジェット表示用データ</strong>：ホーム画面ウィジェットにカレンダーの印を表示するため、予定の<strong>日付と種別のみ</strong>を端末内に保存します。メモのタイトルや本文など、内容にあたる情報は保存しません。この情報はウィジェットの描画にのみ使用され、外部に送信されることはありません。</li>
+            <li><strong>ウィジェット表示用データ</strong>：ホーム画面ウィジェットにカレンダーの印を表示するため、予定等の日付と種別を端末内に保存します。また、ユーザーが設定で「閉じてもウィジェットに表示」をオンにした種類（メモ・買物リスト・予定・誕生日・前回いつ・保険・サブスクのうち、ユーザーが選んだもの）に限り、本アプリを閉じている間もウィジェットに表示するため、その種類のメモの<strong>タイトル・日付・予定の時刻</strong>（当日から約2か月分）を端末内の本アプリ専用領域に保存します。この情報は端末のキーストアで管理される鍵で暗号化され、バックアップおよび機種変更時の転送の対象外です。メモの本文・金額・番号等は保存しません。口座情報・ID・パスワード・マイナンバー・クレジットカード・保証書・その他のメモは、この機能の対象にできません。設定をオフにすると、この情報は削除されます。これらの情報はウィジェットの描画にのみ使用され、外部に送信されることはありません。なお、表示を有効にした内容は、端末を操作できる人であれば誰でもホーム画面で見ることができます。</li>
             <li><strong>壁紙画像</strong>：透かし壁紙に設定した画像は、端末内の本アプリ専用領域にコピーして保存されます。他のアプリから参照されることはなく、外部に送信されることもありません。</li>
             <li><strong>添付画像</strong>：メモに添付した画像（ギャラリーから選んだもの・カメラで撮影したもの）は、容量を抑えるため一定の大きさ（400万画素）を超える場合に縮小したうえで、サムネイルとともに<strong>暗号化して</strong>端末内の本アプリ専用領域に保存されます。暗号化の鍵は乱数で作られ、暗号化されたメモのデータベースの中に保管されます。他のアプリから参照されることはなく、外部に送信されることもありません（第4条のバックアップを除く）。カメラで撮影した写真は、取り込みのために一時的に本アプリ専用の一時領域に置かれ、取り込み後すぐに削除されます。なお、撮影には端末のカメラアプリを使用するため、カメラアプリの設定によっては、カメラアプリ側に写真の控えが残る場合があります。</li>
             <li><strong>マスキングテープの画像</strong>：写真から作ったマスキングテープの柄（選んだ写真の一部を正方形に切り抜き、縮小したもの）は、<strong>暗号化して</strong>端末内の本アプリ専用領域に保存されます。暗号化の鍵は乱数で作られ、暗号化されたメモのデータベースの中に保管されます。他のアプリから参照されることはなく、外部に送信されることもありません（第4条のバックアップを除く）。テープに書いた文字や貼った位置は、暗号化されたメモのデータベースに保存されます。</li>
@@ -155,7 +155,7 @@
         </div>
 
         <div class="footer">
-            制定日：2026年8月23日　最終更新日：2026年11月5日<br>
+            制定日：2026年8月23日　最終更新日：2026年12月1日<br>
             © 2026 BunDev
         </div>
     </div>
@@ -177,7 +177,7 @@
             <li><strong>Memo Data</strong>: Bank account details, passwords, identification information, schedules, etc. entered in the App are stored in encrypted form on your device only (SQLCipher-encrypted Room database).</li>
             <li><strong>Settings Data</strong>: Theme color, display settings, reminder settings, etc. are stored on your device (DataStore).</li>
             <li><strong>Scheduled Notifications</strong>: So that reminders can be re-registered after a device restart without your master password, the <strong>title and time</strong> of each note that has a reminder are stored unencrypted in the App's private storage area on your device. They are not accessible to other apps and are never transmitted externally. They are deleted when you turn the reminder off or delete the note. Note that the notification itself displays the note's title.</li>
-            <li><strong>Widget Display Data</strong>: To show calendar markers on the home screen widget, the App stores <strong>only the dates and categories</strong> of your scheduled items on your device. No titles or note content are stored. This information is used solely to draw the widget and is never transmitted externally.</li>
+            <li><strong>Widget Display Data</strong>: To show calendar markers on the home screen widget, the App stores the dates and categories of your scheduled items on your device. In addition, only for the categories you turn on under "Show on widget when closed" in Settings (chosen from Notes, Shopping lists, Plans, Birthdays, Last done, Insurance and Subscriptions), the App stores the <strong>titles, dates and plan times</strong> of those notes (from today to about two months ahead) in the App's private storage on your device, so that the widget can show them while the App is closed. This information is encrypted with a key managed by the device's keystore and is excluded from backups and device-to-device transfers. Note bodies, amounts and numbers are not stored. Bank accounts, IDs and passwords, My Number, credit cards, warranties and Other notes cannot be used with this feature. Turning the setting off deletes this information. It is used solely to draw the widget and is never transmitted externally. Please note that anyone who can use your device can see the content you choose to show on the home screen.</li>
             <li><strong>Wallpaper Images</strong>: An image set as a watermark wallpaper is copied into the App's private storage area on your device. It is not accessible to other apps and is never transmitted externally.</li>
             <li><strong>Attached Images</strong>: Images you attach to a note (chosen from your gallery or taken with the camera) are reduced in size when they exceed a set limit (4 megapixels) to save space, and are then stored <strong>encrypted</strong>, together with their thumbnails, in the App's private storage area on your device. The encryption key is generated randomly and kept inside the encrypted note database. They are not accessible to other apps and are never transmitted externally (except in the backup described in Section 4). A photo taken with the camera is placed in the App's private temporary area only while it is being taken in, and is deleted immediately afterwards. Because photos are taken with your device's camera app, that camera app may keep its own copy depending on its settings.</li>
             <li><strong>Washi Tape Images</strong>: The pattern of a washi tape made from a photo (a square cut from the photo you chose, made smaller) is stored <strong>encrypted</strong> in the App's private storage area on your device. The encryption key is generated randomly and kept inside the encrypted note database. It is not accessible to other apps and is never transmitted externally (except in the backup described in Section 4). The words written on tapes and where tapes are stuck are stored in the encrypted note database.</li>
@@ -237,7 +237,7 @@
         </div>
 
         <div class="footer">
-            Established: August 23, 2026 &nbsp;|&nbsp; Last Updated: November 5, 2026<br>
+            Established: August 23, 2026 &nbsp;|&nbsp; Last Updated: December 1, 2026<br>
             © 2026 BunDev
         </div>
     </div>
